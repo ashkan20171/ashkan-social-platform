@@ -1,0 +1,8 @@
+package com.ashkan.social.service;
+import com.ashkan.social.domain.*; import com.ashkan.social.repository.*; import org.springframework.stereotype.Service; import org.springframework.messaging.simp.SimpMessagingTemplate; import org.springframework.transaction.annotation.Transactional; import java.util.*;
+@Service @Transactional public class MessageService {
+ private final MessageRepository repo; private final NotificationRepository notifications; private final SimpMessagingTemplate broker; public MessageService(MessageRepository r,NotificationRepository n,SimpMessagingTemplate b){repo=r;notifications=n;broker=b;}
+ public Message send(User from,User to,String content){if(from.getId().equals(to.getId()))throw new IllegalArgumentException("Cannot message yourself");if(content==null||content.isBlank())throw new IllegalArgumentException("Message cannot be empty");Message m=repo.save(new Message(from,to,content));notifications.save(new Notification(to,from,"MESSAGE",null)); broker.convertAndSend("/topic/user/"+to.getUsername(), Map.of("type","MESSAGE","from",from.getUsername(),"content",m.getContent(),"createdAt",m.getCreatedAt().toString())); broker.convertAndSend("/topic/user/"+from.getUsername(), Map.of("type","MESSAGE","from",from.getUsername(),"content",m.getContent(),"createdAt",m.getCreatedAt().toString())); return m;}
+ @Transactional(readOnly=true) public List<Message> conversation(User me,User other){return repo.findTop100BySenderAndRecipientOrSenderAndRecipientOrderByCreatedAtAsc(me,other,other,me);}
+ public void markRead(User me,User other){conversation(me,other).stream().filter(m->m.getRecipient().getId().equals(me.getId())).forEach(Message::markRead);}
+}

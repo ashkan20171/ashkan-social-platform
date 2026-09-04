@@ -1,0 +1,14 @@
+package com.ashkan.social.service;
+import com.ashkan.social.domain.*; import com.ashkan.social.repository.*; import org.springframework.security.crypto.password.PasswordEncoder; import org.springframework.stereotype.Service; import org.springframework.transaction.annotation.Transactional; import java.util.*;
+@Service @Transactional public class UserService {
+ private final UserRepository repo; private final PasswordEncoder encoder; private final NotificationRepository notifications;
+ public UserService(UserRepository r,PasswordEncoder e,NotificationRepository n){repo=r;encoder=e;notifications=n;}
+ public User register(String username,String email,String password,String displayName){if(username==null||!username.matches("[A-Za-z0-9_]{3,30}"))throw new IllegalArgumentException("Username must be 3-30 letters, numbers or _");if(repo.findByUsername(username).isPresent())throw new IllegalArgumentException("Username already exists");if(repo.findByEmail(email).isPresent())throw new IllegalArgumentException("Email already exists");if(password.length()<8)throw new IllegalArgumentException("Password must be at least 8 characters");return repo.save(new User(username,email,password==null?"":encoder.encode(password),displayName));}
+ @Transactional(readOnly=true) public User authenticate(String login,String password){User u=repo.findByUsername(login).orElseGet(()->repo.findByEmail(login).orElse(null));if(u!=null&&encoder.matches(password,u.getPasswordHash()))return u;throw new IllegalArgumentException("Invalid credentials");}
+ @Transactional(readOnly=true) public User get(long id){return repo.findById(id).orElseThrow(()->new NoSuchElementException("User not found"));}
+ @Transactional(readOnly=true) public User byUsername(String username){return repo.findByUsername(username).orElseThrow(()->new NoSuchElementException("User not found"));}
+ @Transactional(readOnly=true) public List<User> search(String q){return repo.findTop10ByUsernameContainingIgnoreCaseOrDisplayNameContainingIgnoreCase(q,q);}
+ public void toggleFollow(User me,User target){if(me.getId().equals(target.getId()))throw new IllegalArgumentException("Cannot follow yourself");if(target.getFollowers().contains(me))target.getFollowers().remove(me);else{target.getFollowers().add(me);notifications.save(new Notification(target,me,"FOLLOW",null));}repo.save(target);}
+ public void changePassword(User me,String current,String next){if(next==null||next.length()<8||!encoder.matches(current,me.getPasswordHash()))throw new IllegalArgumentException("Invalid password change request"); me.setPasswordHash(encoder.encode(next));}
+ public void updateProfile(User me,String displayName,String bio,String avatar){if(displayName!=null&&!displayName.isBlank())me.setDisplayName(displayName.trim());me.setBio(bio);me.setAvatarUrl(avatar);}
+}

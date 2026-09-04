@@ -1,0 +1,4 @@
+package com.ashkan.social.domain;
+import jakarta.persistence.*; import java.time.Instant;
+@Entity @Table(name="follow_requests", uniqueConstraints=@UniqueConstraint(columnNames={"requester_id","target_id"}))
+public class FollowRequest { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) Long id; @ManyToOne(optional=false) User requester; @ManyToOne(optional=false) User target; @Column(nullable=false,length=20) String status="PENDING"; Instant createdAt=Instant.now(); public Instant getCreatedAt(){return createdAt;} protected FollowRequest(){} public FollowRequest(User r,User t){requester=r;target=t;} public Long getId(){return id;} public User getRequester(){return requester;} public User getTarget(){return target;} public String getStatus(){return status;} public void accept(){status="ACCEPTED";} public void reject(){status="REJECTED";} }

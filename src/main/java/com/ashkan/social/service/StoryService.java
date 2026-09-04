@@ -1,0 +1,3 @@
+package com.ashkan.social.service;
+import com.ashkan.social.domain.*; import com.ashkan.social.repository.*; import org.springframework.stereotype.Service; import org.springframework.transaction.annotation.Transactional; import java.time.Instant; import java.util.*;
+@Service @Transactional public class StoryService {private final StoryRepository repo; public StoryService(StoryRepository r){repo=r;} public Story create(User a,String media,String caption){if(media==null||media.isBlank())throw new IllegalArgumentException("Story media URL is required");return repo.save(new Story(a,media,caption));} @Transactional(readOnly=true) public List<Story> active(){return repo.findTop50ByExpiresAtAfterOrderByCreatedAtDesc(Instant.now());}}
