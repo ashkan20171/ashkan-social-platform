@@ -1,70 +1,107 @@
-# Ashkan Social — Java Social Network
+# Feedline by Ashkan
 
-A clean-code, privacy-aware social network built with Java 21 and Spring Boot.
+> A privacy-aware, real-time social platform built with Java 21 and Spring Boot.
 
-## Included features
-- Registration, login/logout and BCrypt password hashing
-- Session authentication and validation
-- Feed, profiles, search/discover
-- Create/edit/soft-delete posts and media URLs
-- Likes, multiple reactions, comments, bookmarks and reposts
-- Hashtag discovery endpoint
-- Follow/unfollow and private-account preference
-- User blocking endpoint
-- Stories with expiration
-- Direct messages + unread counters
-- Notifications + read state
-- Post reporting foundation for moderation workflows
-- Responsive calm UI with intentional color hierarchy
-- PWA manifest + service worker
+Feedline is a full-stack social networking application designed and developed by Ashkan. It demonstrates practical domain modelling, layered backend architecture, real-time communication, privacy controls and containerized deployment.
+
+The project is actively evolving from a portfolio application toward a production-oriented social platform.
+
+## Features
+
+### Content and engagement
+
+- Create, edit and delete posts
+- Comment on posts
+- React using multiple reaction types
+- Repost content
+- Bookmark posts
+- Browse a personalized feed
+- Discover trending content
+- Share temporary stories
+
+### Social graph and privacy
+
+- Public and private accounts
+- Follow and unfollow users
+- Send, accept and reject follow requests
+- Block users
+- Mute users
+- Update profile and account preferences
+- Delete an account
+- Change account password
+
+### Messaging and notifications
+
+- Direct messaging
+- Real-time communication using WebSocket
+- Unread message counters
+- In-app notifications
+
+### Safety and moderation
+
+- Report inappropriate content
+- Block and mute workflows
+- Rate limiting
 - Security response headers
-- H2 development database and PostgreSQL Docker Compose
-- Layered Controller / Service / Repository / Domain architecture
+- Request validation
+- BCrypt password hashing
+- Domain-level authorization checks
 
-## Run
-```bash
-mvn clean spring-boot:run
-```
-Open `http://localhost:8080`.
+### Web experience
 
-For PostgreSQL:
-```bash
-docker compose up -d
-mvn spring-boot:run
-```
+- Responsive user interface
+- Progressive Web App support
+- Web application manifest
+- Service Worker with offline fallback
+- Mobile-friendly layout
+
+## Technology Stack
+
+### Backend
+
+- Java 21
+- Spring Boot
+- Spring MVC
+- Spring Data JPA
+- Hibernate
+- Jakarta Bean Validation
+- WebSocket
+- BCrypt
+- Spring Boot Actuator
+
+### Data
+
+- PostgreSQL
+- H2 for local development
+
+### Frontend
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Progressive Web App APIs
+- WebSocket integration
+
+### Infrastructure
+
+- Maven
+- Docker
+- Docker Compose
 
 ## Architecture
-The backend keeps HTTP concerns in controllers, business rules in services, persistence in repositories, and persistence models in domain classes. This makes the application easier to test and extend.
 
-## Production roadmap
-For a real public deployment, the next hardening steps are external object storage (S3/MinIO), Redis, WebSocket/STOMP messaging, Flyway migrations, OAuth2/Passkeys, email verification and password reset, moderation/admin workflows, audit logs, rate limiting backed by Redis, observability, automated CI/CD, CDN, image/video processing, background jobs, backups and horizontal scaling.
-
-
-## v3 additions
-- WebSocket/STOMP endpoint at `/ws` and per-user realtime message topics.
-- Spring Boot Actuator health/info endpoints.
-- Lightweight API rate limiting (120 requests/minute/IP) for abuse resistance.
-- Production-oriented Docker image and full app + PostgreSQL Compose stack.
-- Environment-based PostgreSQL configuration for container deployment.
-
-## v4 additions
-- Private-account follow requests with accept/reject
-- Mute users
-- Account disable/deactivation endpoint
-- Password change endpoint with current-password verification
-- Paginated feed (`page`, `size`) with safe page size cap
-- Trending feed based on recent engagement
-- Disabled-account guard on authenticated requests
-- Admin report listing endpoint for users with `role=ADMIN`
-- Persistent user role and enabled flags
-
-### New endpoints
-- `DELETE /api/auth/account`
-- `POST /api/auth/password`
-- `GET /api/trending`
-- `GET /api/follow-requests`
-- `POST /api/follow-requests/{id}/accept`
-- `POST /api/follow-requests/{id}/reject`
-- `POST /api/users/{username}/mute`
-- `GET /api/admin/reports`
-"# feedline-by-ashkan" 
+Feedline follows a layered modular-monolith architecture:
+```text
+Client
+  |
+  v
+Controllers
+  |
+  v
+Services
+  |
+  v
+Repositories
+  |
+  v
+H2 / PostgreSQL
