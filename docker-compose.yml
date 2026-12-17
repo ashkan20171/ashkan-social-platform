@@ -1,23 +1,15 @@
 services:
-  app:
+  ashkan-social:
     build: .
-    depends_on:
-      - postgres
-    environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ashkan
-      SPRING_DATASOURCE_USERNAME: ashkan
-      SPRING_DATASOURCE_PASSWORD: ashkan
     ports:
       - "8080:8080"
-  postgres:
-    image: postgres:17
-    environment:
-      POSTGRES_DB: ashkan
-      POSTGRES_USER: ashkan
-      POSTGRES_PASSWORD: ashkan
-    ports:
-      - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ashkan-data:/app/data
+      - ashkan-uploads:/app/uploads
+    environment:
+      COOKIE_SECURE: "false" # Set true when served behind HTTPS
+      MEDIA_LOCATION: /app/uploads
+    restart: unless-stopped
 volumes:
-  postgres_data:
+  ashkan-data:
+  ashkan-uploads:

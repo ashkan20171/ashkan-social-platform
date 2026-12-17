@@ -1,0 +1,8 @@
+(() => {
+ const message=document.getElementById('message'); const token=new URLSearchParams(location.search).get('token');
+ const show=(text)=>{message.textContent=text;};
+ const post=async(path,data)=>{const response=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},credentials:'same-origin',body:JSON.stringify(data)});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Something went wrong.');return result;};
+ const forgot=document.getElementById('forgot-form');if(forgot)forgot.addEventListener('submit',async e=>{e.preventDefault();try{const result=await post('/api/account/password/forgot',{email:document.getElementById('email').value.trim()});show(result.message);}catch(err){show(err.message);}});
+ const reset=document.getElementById('reset-form');if(reset)reset.addEventListener('submit',async e=>{e.preventDefault();try{const result=await post('/api/account/password/reset',{token,newPassword:document.getElementById('password').value});show(result.message);reset.remove();}catch(err){show(err.message);}});
+ const verify=document.getElementById('verify-button');if(verify)verify.addEventListener('click',async()=>{if(!token){show('Verification link is missing or invalid.');return;}try{const response=await fetch('/api/account/email/verification/confirm?token='+encodeURIComponent(token),{credentials:'same-origin'});const result=await response.json().catch(()=>({}));if(!response.ok)throw new Error(result.error||'Verification failed.');show(result.message);verify.disabled=true;}catch(err){show(err.message);}});
+})();

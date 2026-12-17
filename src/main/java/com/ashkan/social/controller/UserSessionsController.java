@@ -1,0 +1,12 @@
+
+package com.ashkan.social.controller;
+import com.ashkan.social.security.SessionGuard; import com.ashkan.social.service.UserSessionService;
+import jakarta.servlet.http.HttpServletRequest; import jakarta.servlet.http.HttpSession; import org.springframework.http.ResponseEntity; import org.springframework.web.bind.annotation.*; import java.util.Map;
+@RestController @RequestMapping("/api/account/sessions") public class UserSessionsController {
+ private final UserSessionService sessions; public UserSessionsController(UserSessionService sessions){this.sessions=sessions;}
+ private Long userId(HttpSession s){Object id=s.getAttribute("userId");return id instanceof Long v?v:null;}
+ @GetMapping public ResponseEntity<?> list(HttpSession session){Long id=userId(session);if(id==null)return ResponseEntity.status(401).body(Map.of("error","Please sign in"));return ResponseEntity.ok(Map.of("sessions",sessions.listActive(id,session.getId())));}
+ @DeleteMapping("/{id}") public ResponseEntity<?> revoke(@PathVariable Long id,HttpSession session,@RequestHeader(value=SessionGuard.HEADER_NAME,required=false) String csrf){Long user=userId(session);if(user==null)return ResponseEntity.status(401).body(Map.of("error","Please sign in"));if(!SessionGuard.valid(session,csrf))return ResponseEntity.status(403).body(Map.of("error","Invalid security token"));if(!sessions.revoke(user,id))return ResponseEntity.notFound().build();return ResponseEntity.ok(Map.of("message","Session revoked"));}
+ @PostMapping("/revoke-others") public ResponseEntity<?> revokeOthers(HttpSession session,@RequestHeader(value=SessionGuard.HEADER_NAME,required=false) String csrf){Long user=userId(session);if(user==null)return ResponseEntity.status(401).body(Map.of("error","Please sign in"));if(!SessionGuard.valid(session,csrf))return ResponseEntity.status(403).body(Map.of("error","Invalid security token"));sessions.revokeOthers(user,session.getId());return ResponseEntity.ok(Map.of("message","Other sessions have been revoked"));}
+ @PostMapping("/revoke-all") public ResponseEntity<?> revokeAll(HttpSession session,@RequestHeader(value=SessionGuard.HEADER_NAME,required=false) String csrf){Long user=userId(session);if(user==null)return ResponseEntity.status(401).body(Map.of("error","Please sign in"));if(!SessionGuard.valid(session,csrf))return ResponseEntity.status(403).body(Map.of("error","Invalid security token"));sessions.revokeAll(user);session.invalidate();return ResponseEntity.ok(Map.of("message","All sessions have been revoked. Please sign in again."));}
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17152d">
+  <meta name="description" content="Sign in or create your Ashkan Social account.">
+  <title>Welcome to Ashkan Social</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/login.css?v=15.0.0">
+  <script src="/login.js?v=15.0.0" defer></script>
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="visual-panel" aria-label="Ashkan Social introduction">
+      <div class="visual-glow glow-one"></div><div class="visual-glow glow-two"></div>
+      <a class="brand" href="/login" aria-label="Ashkan Social home"><span class="brand-mark">a.</span><span>Ashkan<span class="brand-light">Social</span></span></a>
+      <div class="visual-copy">
+        <span class="eyebrow" data-i18n="visualEyebrow">A LITTLE CLOSER, EVERY DAY</span>
+        <h1 data-i18n="visualTitle">Your world is better <em>together.</em></h1>
+        <p data-i18n="visualCopy">A thoughtful space for real conversations, shared moments and people who make life brighter.</p>
+      </div>
+      <div class="social-preview" aria-hidden="true">
+        <div class="preview-top"><div class="preview-avatar avatar-a">M</div><div><b>Maya Williams</b><small>@mayaw · just now</small></div><span class="preview-more">···</span></div>
+        <p data-i18n="previewText">Collect little moments. Make room for meaningful connections. ✨</p>
+        <div class="preview-art"><span>✦</span><span>♡</span><span>✧</span></div>
+        <div class="preview-stats"><span>♡ 248</span><span>◯ 32 comments</span><span>↗ Share</span></div>
+      </div>
+      <div class="visual-footer"><span>© 2026 Ashkan Social</span><span data-i18n="footerTag">A calmer corner of your internet.</span></div>
+    </section>
+
+    <section class="form-panel">
+      <div class="form-tools">
+        <button class="tool-button" id="language-toggle" type="button" aria-label="Change language">فا</button>
+        <button class="tool-button theme-button" id="theme-toggle" type="button" aria-label="Toggle color theme">☾</button>
+      </div>
+      <div class="auth-card">
+        <div class="mobile-brand brand"><span class="brand-mark">a.</span><span>Ashkan<span class="brand-light">Social</span></span></div>
+        <div class="welcome-icon"><span>✦</span></div>
+        <p class="form-kicker" data-i18n="formKicker">YOUR PEOPLE ARE RIGHT HERE</p>
+        <h2 id="form-title" data-i18n="loginTitle">Welcome back</h2>
+        <p class="form-subtitle" id="form-subtitle" data-i18n="loginSubtitle">Sign in to pick up where the good things happen.</p>
+        <div class="mode-switch" role="tablist" aria-label="Account access">
+          <button type="button" class="mode-tab active" id="login-tab" role="tab" aria-selected="true" data-i18n="signIn">Sign in</button>
+          <button type="button" class="mode-tab" id="register-tab" role="tab" aria-selected="false" data-i18n="createAccount">Create account</button>
+        </div>
+        <form id="auth-form" novalidate>
+          <label class="field hidden" id="display-field"><span data-i18n="displayName">Your name</span><input id="display-name" name="displayName" type="text" maxlength="80" autocomplete="name" placeholder="How should we call you?"></label>
+          <label class="field"><span data-i18n="username">Username</span><div class="input-wrap"><span class="input-icon">@</span><input id="username" name="username" type="text" required minlength="3" maxlength="30" autocomplete="username" placeholder="your.username"></div></label>
+          <label class="field hidden" id="email-field"><span data-i18n="email">Email address</span><div class="input-wrap"><span class="input-icon">✉</span><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div></label>
+          <label class="field"><span data-i18n="password">Password</span><div class="input-wrap"><span class="input-icon">⌑</span><input id="password" name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"><button class="password-toggle" id="password-toggle" type="button" aria-label="Show password">◉</button></div></label>
+          <p class="auth-helper"><a href="/forgot-password.html">Forgot your password?</a></p>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+          <button class="submit-button" id="submit-button" type="submit"><span data-i18n="signIn">Sign in</span><span class="submit-arrow">↗</span></button>
+        </form>
+        <p class="secure-note"><span>♢</span><span data-i18n="secureNote">Your space is private. Sign in to continue.</span></p>
+      </div>
+      <p class="legal-note"><span data-i18n="legalPrefix">By continuing, you agree to our</span> <a href="#terms" data-i18n="terms">Terms</a> <span data-i18n="and">and</span> <a href="#privacy" data-i18n="privacy">Privacy Policy</a>.</p>
+    </section>
+  </main>
+</body>
+</html>
